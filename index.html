@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Zakovat Naqshi — Sharqona Viktorina</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal-dark: #06252b;
+    --teal-mid: #0c3d47;
+    --terracotta: #b84a27;
+    --terracotta-bright: #d45d36;
+    --gold: #e5b54b;
+    --gold-light: #f6d586;
+    --cream: #fbf4e4;
+    --glass: rgba(10, 48, 56, 0.78);
+    --border-gold: rgba(229, 181, 75, 0.35);
+    --success: #24a16a;
+    --danger: #d94343;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--teal-dark);
+    color: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Sharqona naqshli fon */
+  .pattern-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(circle at 20% 15%, rgba(184, 74, 39, 0.28), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(229, 181, 75, 0.16), transparent 50%),
+      linear-gradient(160deg, #051f24 0%, #09323b 52%, #051b20 100%);
+  }
+
+  .pattern-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.11;
+    background-image:
+      repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 1px, transparent 28px),
+      repeating-linear-gradient(-45deg, var(--gold) 0, var(--gold) 1px, transparent 1px, transparent 28px);
+    background-size: 40px 40px;
+  }
+
+  .app-shell {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 16px 16px 88px;
+  }
+
+  /* Yuqori sarlavha paneli */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-gold);
+    border-radius: 18px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+
+  .brand-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-emblem {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--terracotta), var(--gold));
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    color: #06252b;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 16px;
+    box-shadow: 0 4px 12px rgba(229, 181, 75, 0.25);
+  }
+
+  .brand-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 14px;
+    color: var(--gold-light);
+    letter-spacing: 0.4px;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    color: rgba(251, 244, 228, 0.7);
+  }
+
+  .wallet-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(229, 181, 75, 0.14);
+    border: 1px solid rgba(229, 181, 75, 0.45);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--gold-light);
+    cursor: pointer;
+  }
+
+  /* Ekranlar */
+  .screen {
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: var(--glass);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border-gold);
+    border-radius: 22px;
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+  }
+
+  .hero-card {
+    text-align: center;
+    background:
+      linear-gradient(155deg, rgba(184, 74, 39, 0.26), rgba(8, 42, 49, 0.88)),
+      var(--glass);
+    border: 1px solid rgba(229, 181, 75, 0.48);
+    padding: 24px 18px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--gold-light);
+    background: rgba(229, 181, 75, 0.15);
+    border: 1px solid rgba(229, 181, 75, 0.4);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 26px;
+    line-height: 1.25;
+    color: var(--gold-light);
+    text-shadow: 0 3px 16px rgba(0, 0, 0, 0.5);
+    margin-bottom: 8px;
+  }
+
+  .hero-desc {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: rgba(251, 244, 228, 0.86);
+    margin-bottom: 18px;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .stat-box {
+    background: rgba(5, 28, 34, 0.72);
+    border: 1px solid rgba(229, 181, 75, 0.22);
+    border-radius: 14px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+
+  .stat-val {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--gold-light);
+  }
+
+  .stat-lbl {
+    font-size: 11px;
+    color: rgba(251, 244, 228, 0.68);
+    margin-top: 2px;
+  }
+
+  /* Tugmalar va inputlar */
+  label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 6px;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(229, 181, 75, 0.35);
+    background: rgba(4, 22, 27, 0.85);
+    color: var(--cream);
+    font-size: 14px;
+    font-family: inherit;
+    margin-bottom: 12px;
+    outline: none;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(229, 181, 75, 0.16);
+  }
+
+  .btn {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 15px;
+    border: none;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14.5px;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), #c89128);
+    color: #062228;
+    box-shadow: 0 8px 20px rgba(229, 181, 75, 0.28);
+  }
+
+  .btn-terracotta {
+    background: linear-gradient(135deg, var(--terracotta-bright), var(--terracotta));
+    color: var(--cream);
+    box-shadow: 0 8px 20px rgba(184, 74, 39, 0.35);
+  }
+
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--cream);
+    border: 1px solid rgba(229, 181, 75, 0.28);
+  }
+
+  .btn-sm {
+    padding: 8px 12px;
+    font-size: 12.5px;
+    border-radius: 11px;
+    width: auto;
+  }
+
+  /* Yo'nalish kartalari */
+  .category-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .cat-card {
+    background: rgba(6, 33, 40, 0.85);
+    border: 1px solid rgba(229, 181, 75, 0.28);
+    border-radius: 16px;
+    padding: 14px 12px;
+    text-align: left;
+    cursor: pointer;
+    color: var(--cream);
+    transition: all 0.18s ease;
+  }
+
+  .cat-card.selected, .cat-card:hover {
+    border-color: var(--gold);
+    background: rgba(184, 74, 39, 0.24);
+    transform: translateY(-2px);
+  }
+
+  .cat-icon {
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+
+  .cat-name {
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--gold-light);
+    margin-bottom: 2px;
+  }
+
+  .cat-meta {
+    font-size: 11px;
+    color: rgba(251, 244, 228, 0.68);
+  }
+
+  /* Savollar ekrani */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+
+  .progress-track {
+    height: 7px;
+    background: rgba(255, 255, 255, 0.09);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 10%;
+    background: linear-gradient(90deg, var(--terracotta-bright), var(--gold));
+    transition: width 0.3s ease;
+  }
+
+  .question-text {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.45;
+    margin-bottom: 16px;
+    color: var(--cream);
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    padding: 13px 15px;
+    border-radius: 15px;
+    border: 1px solid rgba(229, 181, 75, 0.28);
+    background: rgba(5, 28, 34, 0.85);
+    color: var(--cream);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .option-btn.correct {
+    background: rgba(36, 161, 106, 0.28);
+    border-color: var(--success);
+    color: #b7f7d8;
+  }
+
+  .option-btn.wrong {
+    background: rgba(217, 67, 67, 0.28);
+    border-color: var(--danger);
+    color: #ffc7c7;
+  }
+
+  /* Pastki navigatsiya */
+  .bottom-nav {
+    position: fixed;
+    left: 50%;
+    bottom: 10px;
+    transform: translateX(-50%);
+    width: calc(100% - 24px);
+    max-width: 456px;
+    background: rgba(5, 26, 31, 0.92);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(229, 181, 75, 0.35);
+    border-radius: 20px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 6px;
+    z-index: 20;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .nav-btn {
+    background: transparent;
+    border: none;
+    color: rgba(251, 244, 228, 0.65);
+    padding: 8px 4px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .nav-btn.active {
+    background: rgba(229, 181, 75, 0.16);
+    color: var(--gold-light);
+  }
+
+  .req-item {
+    border: 1px solid rgba(229, 181, 75, 0.22);
+    background: rgba(5, 27, 33, 0.72);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+  }
+
+  .badge-status {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: rgba(229, 181, 75, 0.2);
+    color: var(--gold-light);
+  }
+
+  .toast {
+    position: fixed;
+    top: 74px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    background: rgba(8, 38, 45, 0.96);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    padding: 10px 16px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    max-width: 90%;
+    text-align: center;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .muted {
+    color: rgba(251, 244, 228, 0.7);
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<div class="pattern-bg"></div>
+<div id="toast" class="toast"></div>
+
+<div class="app-shell">
+  <!-- Yuqori panel -->
+  <header class="top-bar">
+    <div class="brand-mini">
+      <div class="brand-emblem">ZN</div>
+      <div>
+        <div class="brand-title">Zakovat Naqshi</div>
+        <div class="brand-sub" id="userSubtitle">Mehmon • @Zakovatnaqshi_bot</div>
+      </div>
+    </div>
+    <div class="wallet-pill" onclick="switchScreen('wallet')">
+      <span>🪙</span>
+      <span id="headerCoins">0</span>
+    </div>
+  </header>
+
+  <!-- 1. Kirish / Tasdiqlash ekrani -->
+  <section id="screen-auth" class="screen active">
+    <div class="card hero-card">
+      <div class="hero-badge">Sharqona Intellektual O‘yin</div>
+      <h1 class="hero-title">Zakovat Naqshi</h1>
+      <p class="hero-desc">
+        Bilimingizni sinang, tangalar jamg‘aring va ularni haqiqiy mablag‘ga aylantiring.
+        Har raundda 4 yo‘nalishdan 10 ta saralangan savol.
+      </p>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-val">100+</div>
+          <div class="stat-lbl">Savol bazasi</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">1 = 10 so‘m</div>
+          <div class="stat-lbl">Tanga kursi</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">1 000 so‘m</div>
+          <div class="stat-lbl">Min. yechish</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="phoneStepCard">
+      <label for="phoneInput">Telefon raqam (tasdiqlash kodi uchun)</label>
+      <input type="tel" id="phoneInput" placeholder="+998 90 123 45 67" value="+998 ">
+      <button class="btn btn-gold" onclick="sendVerificationCode()">Tasdiqlash kodini yuborish</button>
+      <p class="muted" style="margin-top: 10px;">
+        Telegram Mini App ichida kirsangiz, kod bot orqali yoki ekranda tasdiqlash uchun tayyorlanadi.
+      </p>
+    </div>
+
+    <div class="card" id="codeStepCard" style="display:none;">
+      <p class="muted" id="sentInfoText" style="margin-bottom: 10px;"></p>
+      <label for="codeInput">6 xonali tasdiqlash kodi</label>
+      <input type="text" id="codeInput" maxlength="6" placeholder="123456" inputmode="numeric">
+      <button class="btn btn-terracotta" onclick="verifyCode()">Kodni tasdiqlash va kirish</button>
+      <button class="btn btn-ghost" style="margin-top: 8px;" onclick="resetAuthStep()">Raqamni o‘zgartirish</button>
+    </div>
+  </section>
+
+  <!-- 2. Bosh menyu / Yo'nalish tanlash -->
+  <section id="screen-home" class="screen">
+    <div class="card hero-card" style="padding: 18px;">
+      <div class="hero-badge">Xush kelibsiz, <span id="playerNameDisplay">Bilimdon</span>!</div>
+      <h2 class="hero-title" style="font-size: 21px;">Yo‘nalishni tanlang</h2>
+      <p class="hero-desc" style="margin-bottom: 0;">
+        Har to‘g‘ri javob uchun <b>+10 tanga</b> (100 so‘m) beriladi. Xato javobda to‘g‘ri variant ko‘rsatilmaydi.
+      </p>
+    </div>
+
+    <div class="category-grid" id="categoryGrid"></div>
+
+    <button class="btn btn-gold" onclick="startQuiz()">10 ta savollik raundni boshlash</button>
+
+    <div class="card" style="margin-top: 14px;">
+      <div class="stats-row" style="margin-top: 0;">
+        <div class="stat-box">
+          <div class="stat-val" id="statPlayed">0</div>
+          <div class="stat-lbl">Raundlar</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statCorrect">0</div>
+          <div class="stat-lbl">To‘g‘ri javob</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statSum">0 so‘m</div>
+          <div class="stat-lbl">Balans (so‘m)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. O'yin (Quiz) ekrani -->
+  <section id="screen-quiz" class="screen">
+    <div class="card">
+      <div class="quiz-header">
+        <span id="qCounter">Savol 1 / 10</span>
+        <span id="qCategoryLabel">Tarix</span>
+        <span id="qRoundCoins">+0 🪙</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="qProgress"></div>
+      </div>
+      <div class="question-text" id="questionText">Savol matni...</div>
+      <div class="options-list" id="optionsList"></div>
+    </div>
+  </section>
+
+  <!-- 4. Raund yakuni ekrani -->
+  <section id="screen-result" class="screen">
+    <div class="card hero-card">
+      <div class="hero-badge">Raund yakunlandi</div>
+      <h2 class="hero-title" id="resultTitle">Ajoyib natija!</h2>
+      <p class="hero-desc" id="resultSummary"></p>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-val" id="resCorrect">0/10</div>
+          <div class="stat-lbl">To‘g‘ri</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="resEarned">+0</div>
+          <div class="stat-lbl">Yangi tanga</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="resTotalSum">0 so‘m</div>
+          <div class="stat-lbl">Jami balans</div>
+        </div>
+      </div>
+      <div style="margin-top: 18px; display: flex; flex-direction: column; gap: 8px;">
+        <button class="btn btn-gold" onclick="startQuiz()">Yana o‘ynash</button>
+        <button class="btn btn-ghost" onclick="switchScreen('wallet')">Balans va pul yechish</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Hamyon / Pul yechish ekrani -->
+  <section id="screen-wallet" class="screen">
+    <div class="card hero-card" style="padding: 18px;">
+      <div class="hero-badge">Hamyon & To‘lov</div>
+      <h2 class="hero-title" style="font-size: 22px;" id="walletCoinsBig">0 tanga</h2>
+      <p class="hero-desc" style="margin-bottom: 0;">
+        Ekvalenti: <b id="walletSumBig">0 so‘m</b> • Kurs: 1 tanga = 10 so‘m • Minimal yechish: <b>1 000 so‘m (100 tanga)</b>
+      </p>
+    </div>
+
+    <div class="card">
+      <label for="cardNumberInput">Karta raqami (Uzcard / Humo / Visa)</label>
+      <input type="text" id="cardNumberInput" placeholder="8600 •••• •••• 1234" maxlength="23">
+
+      <label for="withdrawCoinsInput">Yechib olinadigan tangalar (min. 100 tanga = 1 000 so‘m)</label>
+      <input type="number" id="withdrawCoinsInput" placeholder="100" min="100" step="10">
+
+      <button class="btn btn-terracotta" onclick="submitWithdraw()">Pul yechish so‘rovini yuborish</button>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size: 15px; color: var(--gold-light); margin-bottom: 10px;">So‘rovlar tarixi</h3>
+      <div id="withdrawHistoryList"><p class="muted">Hozircha so‘rovlar yo‘q.</p></div>
+    </div>
+  </section>
+
+  <!-- 6. Admin Panel -->
+  <section id="screen-admin" class="screen">
+    <div class="card" id="adminLockCard">
+      <h3 style="font-size: 16px; color: var(--gold-light); margin-bottom: 8px;">Admin Panel (PIN: 7777)</h3>
+      <p class="muted" style="margin-bottom: 12px;">Foydalanuvchilarning pul yechish so‘rovlarini ko‘rish va boshqarish uchun PIN kodni kiriting.</p>
+      <input type="password" id="adminPinInput" maxlength="6" placeholder="PIN kodni kiriting">
+      <button class="btn btn-gold" onclick="unlockAdmin()">Kirish</button>
+    </div>
+
+    <div id="adminDashboard" style="display:none;">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 style="font-size: 16px; color: var(--gold-light);">Pul yechish so‘rovlari</h3>
+          <button class="btn btn-ghost btn-sm" onclick="lockAdmin()">Chiqish</button>
+        </div>
+        <div id="adminRequestsList"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Pastki menyu -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="nav-home" onclick="switchScreen('home')">
+    <span>🏛️</span>
+    <span>O‘yin</span>
+  </button>
+  <button class="nav-btn" id="nav-wallet" onclick="switchScreen('wallet')">
+    <span>💳</span>
+    <span>Hamyon</span>
+  </button>
+  <button class="nav-btn" id="nav-admin" onclick="switchScreen('admin')">
+    <span>🛡️</span>
+    <span>Admin</span>
+  </button>
+  <button class="nav-btn" id="nav-auth" onclick="switchScreen('auth')">
+    <span>📱</span>
+    <span>Kirish</span>
+  </button>
+</nav>
+
+<script>
+const COIN_TO_SUM = 10;
+const MIN_WITHDRAW_COINS = 100; // 1000 so'm
+const COIN_PER_CORRECT = 10;
+const ADMIN_PIN = "7777";
+
+const CATEGORIES = [
+  { id: "history", name: "Buyuk Tarix", icon: "🏺", desc: "Samarqand, Buxoro va jahon tarixi" },
+  { id: "literature", name: "Adabiyot & Hikmat", icon: "📜", desc: "Mumtoz va zamonaviy adabiyot" },
+  { id: "science", name: "Ilm-fan & Zakovat", icon: "🔭", desc: "Mantiq, kashfiyot va tabiat" },
+  { id: "geography", name: "Geografiya & Dunyo", icon: "🧭", desc: "Mamlakatlar, daryolar va cho‘qqilar" }
+];
+
+// 100 ta savoldan iborat baza (har yo'nalishda 25 tadan)
+const QUESTION_BANK = {
+  history: [
+    { q: "Amir Temur davlatining poytaxti qaysi shahar bo‘lgan?", o: ["Samarqand", "Xiva", "Qo‘qon", "Toshkent"], a: 0 },
+    { q: "Registon maydoni qaysi shaharda joylashgan?", o: ["Buxoro", "Samarqand", "Termiz", "Nukus"], a: 1 },
+    { q: "Mirzo Ulug‘bek rasadxonasi qaysi asrda bunyod etilgan?", o: ["XII asr", "XV asr", "XVIII asr", "XIX asr"], a: 1 },
+    { q: "Xorazm Ma'mun akademiyasi nechanchi yilda tashkil topgan?", o: ["1004-yil", "1220-yil", "1370-yil", "1500-yil"], a: 0 },
+    { q: "Jaloliddin Manguberdi qaysi davlat hukmdori bo‘lgan?", o: ["Xorazmshohlar", "Somoniylar", "Qoraxoniylar", "Temuriylar"], a: 0 },
+    { q: "Buxoroda Ark qal'asi qaysi vazifani bajargan?", o: ["Hukmdor qarorgohi", "Faqat karvonsaroy", "Kutubxona", "Rasadxona"], a: 0 },
+    { q: "Ichan Qal'a majmuasi qaysi shaharda joylashgan?", o: ["Xiva", "Samarqand", "Shahrisabz", "Marg‘ilon"], a: 0 },
+    { q: "Buyuk Ipak yo‘li qaysi qit'alarni bog‘lagan?", o: ["Yevropa va Osiyo", "Afrika va Avstraliya", "Amerika va Osiyo", "Yevropa va Afrika"], a: 0 },
+    { q: "Boburiylar sulolasiga kim asos solgan?", o: ["Zahiriddin Muhammad Bobur", "Humoyun Mirzo", "Akbarshoh", "Shohjahon"], a: 0 },
+    { q: "Tojmahal qaysi mamlakatda joylashgan?", o: ["Hindiston", "Eron", "Turkiya", "Misr"], a: 0 },
+    { q: "Qadimgi Misrda yozuv qanday nomlangan?", o: ["Iyeroglif", "Mixxat", "Runa", "Kril"], a: 0 },
+    { q: "Qadimgi Olimpiya o‘yinlari qaysi mamlakatda boshlangan?", o: ["Gretsiya", "Italiya", "Ispaniya", "Fransiya"], a: 0 },
+    { q: "Sohibqiron Amir Temur nechanchi yilda tavallud topgan?", o: ["1336-yil", "1370-yil", "1405-yil", "1290-yil"], a: 0 },
+    { q: "Afrosiyob shaharchasi qaysi shahar yaqinida joylashgan?", o: ["Samarqand", "Xiva", "Andijon", "Jizzax"], a: 0 },
+    { q: "Qadimgi Mesopotamiya qaysi daryolar oralig‘ida joylashgan?", o: ["Dajla va Frot", "Nil va Jordan", "Amudaryo va Sirdaryo", "Dunay va Reyn"], a: 0 },
+    { q: "Qog‘oz ishlab chiqarish texnologiyasi dastlab qayerda rivojlangan?", o: ["Xitoy", "Germaniya", "Angliya", "Meksika"], a: 0 },
+    { q: "Pahlavon Mahmud maqbarasi qayerda joylashgan?", o: ["Xiva", "Buxoro", "Samarqand", "Qo‘qon"], a: 0 },
+    { q: "Al-Xorazmiy qaysi fanlar rivojiga ulkan hissa qo‘shgan?", o: ["Matematika va astronomiya", "Tibbiyot va botanika", "Huquq va filologiya", "Musiqa va haykaltaroshlik"], a: 0 },
+    { q: "Abu Ali ibn Sino qaysi asari bilan dunyoga mashhur?", o: ["Tib qonunlari", "Boburnoma", "Devonu lug‘atit turk", "Qutadg‘u bilig"], a: 0 },
+    { q: "O‘zbekiston Respublikasi Davlat bayrog‘i qachon qabul qilingan?", o: ["1991-yil 18-noyabr", "1992-yil 2-mart", "1991-yil 31-avgust", "1992-yil 8-dekabr"], a: 0 },
+    { q: "Samarqanddagi Bibixonim masjidi kimning nomi bilan bog‘liq?", o: ["Amir Temurning rafiqasi", "Mirzo Ulug‘bek", "Alisher Navoiy", "Bobur"], a: 0 },
+    { q: "Qadimgi Rimning ramziy hayvoni qaysi?", o: ["Bo‘ri", "Burgut", "Fil", "Tuya"], a: 0 },
+    { q: "Birinchi bosma kitobni kim ixtiro qilgani bilan mashhur?", o: ["Iogann Gutenberg", "Nikola Tesla", "Galileo Galiley", "Isaak Nyuton"], a: 0 },
+    { q: "Shahrisabz shahri qaysi viloyatda joylashgan?", o: ["Qashqadaryo", "Surxondaryo", "Navoiy", "Samarqand"], a: 0 },
+    { q: "O‘zbekiston Davlat gerbi qachon qabul qilingan?", o: ["1992-yil 2-iyul", "1991-yil 1-sentabr", "1993-yil 10-dekabr", "1990-yil 20-iyun"], a: 0 }
+  ],
+  literature: [
+    { q: "«Xamsa» asarining muallifi kim?", o: ["Alisher Navoiy", "Abdulla Qodiriy", "Cho‘lpon", "Oybek"], a: 0 },
+    { q: "«O‘tkan kunlar» romanining yozuvchisi kim?", o: ["Abdulla Qodiriy", "G‘afur G‘ulom", "Said Ahmad", "Pirmat Shermuhammedov"], a: 0 },
+    { q: "«Boburnoma» qaysi janrdagi asar?", o: ["Memuar / tarixiy-adabiy", "Dramatik doston", "Lirik devon", "Sarguzasht ertak"], a: 0 },
+    { q: "«Qutadg‘u bilig» asarining muallifi kim?", o: ["Yusuf Xos Hojib", "Mahmud Koshg‘ariy", "Ahmad Yugnakiy", "Lutfiy"], a: 0 },
+    { q: "«Devonu lug‘atit turk» muallifi kim?", o: ["Mahmud Koshg‘ariy", "Alisher Navoiy", "Muqimiy", "Furqat"], a: 0 },
+    { q: "«Kecha va kunduz» romanining muallifi kim?", o: ["Abdulhamid Cho‘lpon", "Fitrat", "Hamza", "Zulfiya"], a: 0 },
+    { q: "«Shum bola» qissasining muallifi kim?", o: ["G‘afur G‘ulom", "O‘tkir Hoshimov", "Turob To‘la", "Erkin Vohidov"], a: 0 },
+    { q: "«Ikki eshik orasi» romanini kim yozgan?", o: ["O‘tkir Hoshimov", "Tog‘ay Murod", "Shukur Xolmirzayev", "Xudoyberdi To‘xtaboyev"], a: 0 },
+    { q: "«Sariq devni minib» asarining muallifi kim?", o: ["Xudoyberdi To‘xtaboyev", "Anvar Obidjon", "Mirmuhsin", "Asqad Muxtor"], a: 0 },
+    { q: "«Ruhlar isyoni» dostoni muallifi kim?", o: ["Erkin Vohidov", "Abdulla Oripov", "Muhammad Yusuf", "Rauf Parfi"], a: 0 },
+    { q: "«O‘zbekiston» she'riy to‘plami / she'ri bilan mashhur shoir kim?", o: ["Abdulla Oripov", "Hamid Olimjon", "Usmon Nosir", "Habib Sa'diy"], a: 0 },
+    { q: "«Mahbub ul-qulub» qanday asar?", o: ["Nasriy axloqiy-falsafiy asar", "Tarixiy xronika", "Geografik risola", "Dramatik komediya"], a: 0 },
+    { q: "«Otamdan qolgan dalalar» asari muallifi kim?", o: ["Tog‘ay Murod", "Pirimqul Qodirov", "Odil Yoqubov", "Suyuma G‘aniyeva"], a: 0 },
+    { q: "«Ulug‘bek xazinasi» romanining muallifi kim?", o: ["Odil Yoqubov", "Pirimqul Qodirov", "Mirkarim Osim", "Maqsud Shayxzoda"], a: 0 },
+    { q: "«Yulduzli tunlar» romani kimga bag‘ishlangan?", o: ["Zahiriddin Muhammad Boburga", "Mirzo Ulug‘bekka", "Alisher Navoiyga", "Jaloliddinga"], a: 0 },
+    { q: "G‘azal janrida baytlarning qofiyalanish tartibi qanday?", o: ["aa, ba, va, ga...", "abab, cdcd", "aabb, ccdd", "erkin vazn"], a: 0 },
+    { q: "Ruboiy necha misradan iborat bo‘ladi?", o: ["4 misra", "2 misra", "6 misra", "8 misra"], a: 0 },
+    { q: "«Qorako‘z majnun» hikoyasi muallifi kim?", o: ["Said Ahmad", "Nazar Eshonqul", "Xayriddin Sultonov", "Ulug‘bek Hamdam"], a: 0 },
+    { q: "«Tuzuklar» qaysi buyuk shaxsga nisbat beriladi?", o: ["Amir Temur", "Al-Farobiy", "Beruniy", "Koshg‘ariy"], a: 0 },
+    { q: "O‘zbekiston xalq shoiri «Qora ko‘zlaring» qo‘shig‘i so‘zlari bilan mashhur ijodkor kim?", o: ["Muhammad Yusuf", "Iqbol Mirzo", "Halima Xudoyberdiyeva", "Zulfiya"], a: 0 },
+    { q: "«Mehrobdan chayon» romanining muallifi kim?", o: ["Abdulla Qodiriy", "Oybek", "Hamza", "Sadriddin Ayniy"], a: 0 },
+    { q: "«Navoiy» romanining muallifi kim?", o: ["Oybek", "G‘afur G‘ulom", "Maqsud Shayxzoda", "Uyg‘un"], a: 0 },
+    { q: "«Sohibqiron» dramasi muallifi kim?", o: ["Abdulla Oripov", "Erkin Vohidov", "Hamid Olimjon", "Zulfiya"], a: 0 },
+    { q: "«Hamsa» tarkibiga kiruvchi dostonlar soni nechta?", o: ["5 ta", "3 ta", "7 ta", "4 ta"], a: 0 },
+    { q: "«Layli va Majnun» dostonini kim yozgan?", o: ["Alisher Navoiy", "Lutfiy", "Ogahiy", "Nodirabegim"], a: 0 }
+  ],
+  science: [
+    { q: "Suvning kimyoviy formulasi qaysi?", o: ["H2O", "CO2", "NaCl", "O2"], a: 0 },
+    { q: "Yorug‘lik tezligi vakuumda taxminan qancha?", o: ["300 000 km/s", "30 000 km/s", "150 000 km/s", "3 000 km/s"], a: 0 },
+    { q: "Quyosh sistemasidagi eng katta sayyora qaysi?", o: ["Yupiter", "Mars", "Venera", "Merkuriy"], a: 0 },
+    { q: "Yerning tabiiy yo‘ldoshi nima?", o: ["Oy", "Fobos", "Titan", "Yevropa"], a: 0 },
+    { q: "Kimyoviy elementlar davriy jadvalini kim tartiblagan?", o: ["Dmitriy Mendeleyev", "Albert Eynshteyn", "Mariya Kyuri", "Aleksandr Fleming"], a: 0 },
+    { q: "Inson tanasidagi eng katta organ qaysi?", o: ["Teri", "Jigar", "Yurak", "O‘pka"], a: 0 },
+    { q: "Kompyuterda 1 bayt necha bitdan iborat?", o: ["8 bit", "4 bit", "16 bit", "10 bit"], a: 0 },
+    { q: "Elektr tokining SI tizimidagi o‘lchov birligi nima?", o: ["Amper", "Volt", "Om", "Vatt"], a: 0 },
+    { q: "O‘simliklarda fotosintez jarayoni asosan qayerda kechadi?", o: ["Barglarda (xloroplastlarda)", "Ildizda", "Po‘stloqda", "Gulbargda"], a: 0 },
+    { q: "Eng qattiq tabiiy mineral qaysi?", o: ["Olmos", "Kvarts", "Talk", "Gips"], a: 0 },
+    { q: "Quyoshga eng yaqin sayyora qaysi?", o: ["Merkuriy", "Venera", "Mars", "Saturn"], a: 0 },
+    { q: "Qaysi sayyora «Qizil sayyora» deb ataladi?", o: ["Mars", "Yupiter", "Neptun", "Uran"], a: 0 },
+    { q: "Inson qonidagi kislorod tashuvchi oqsil nima?", o: ["Gemoglobin", "Insulin", "Kollagen", "Keratin"], a: 0 },
+    { q: "Tovush havoda taxminan qanday tezlikda tarqaladi?", o: ["~343 m/s", "~1 000 m/s", "~30 m/s", "~10 000 m/s"], a: 0 },
+    { q: "Oltinning kimyoviy belgisi nima?", o: ["Au", "Ag", "Fe", "Cu"], a: 0 },
+    { q: "Yer o‘z o‘qi atrofida to‘liq aylanishga qancha vaqt sarflaydi?", o: ["Taxminan 24 soat", "365 kun", "12 soat", "28 kun"], a: 0 },
+    { q: "Temirning kimyoviy belgisi nima?", o: ["Fe", "Ti", "Pb", "Zn"], a: 0 },
+    { q: "Zilzila kuchini o‘lchashda keng qo‘llaniladigan shkala qaysi?", o: ["Rixter shkalasi", "Selsiy shkalasi", "Bofort shkalasi", "Mohs shkalasi"], a: 0 },
+    { q: "Ozon qatlami Yerni nima­dan himoya qiladi?", o: ["Ultraviolet nurlardan", "Shamol kuchidan", "Gravitatsiyadan", "Magniy maydonidan"], a: 0 },
+    { q: "Dasturlashda HTML nima uchun ishlatiladi?", o: ["Veb-sahifa tuzilmasini yaratish uchun", "Ma'lumotlar bazasini boshqarish uchun", "Operatsion tizim yadrosi uchun", "3D grafikani renderlash uchun"], a: 0 },
+    { q: "Eng yengil kimyoviy element qaysi?", o: ["Vodorod (H)", "Geliy (He)", "Kislorod (O)", "Uglerod (C)"], a: 0 },
+    { q: "Inson yuragi necha kameradan iborat?", o: ["4 ta", "2 ta", "3 ta", "6 ta"], a: 0 },
+    { q: "Butunjahon tortishish qonunini kim kashf etgan?", o: ["Isaak Nyuton", "Galiley", "Arximed", "Faradey"], a: 0 },
+    { q: "Suv necha gradusda muzlaydi (normal bosimda)?", o: ["0°C", "10°C", "-10°C", "4°C"], a: 0 },
+    { q: "Qaysi gaz o‘simliklar fotosintezi uchun zarur?", o: ["Karbonat angidrid (CO2)", "Argon", "Neon", "Ksenon"], a: 0 }
+  ],
+  geography: [
+    { q: "O‘zbekiston Respublikasining poytaxti qaysi shahar?", o: ["Toshkent", "Samarqand", "Buxoro", "Namangan"], a: 0 },
+    { q: "Dunyodagi eng baland tog‘ cho‘qqisi qaysi?", o: ["Everest (Jomolungma)", "Kilimanjaro", "Elbrus", "Monblan"], a: 0 },
+    { q: "Eng katta okean qaysi?", o: ["Tinch okeani", "Atlantika okeani", "Hind okeani", "Shimoliy Muz okeani"], a: 0 },
+    { q: "Amudaryo qaysi dengiz havzasiga kiradi?", o: ["Orol dengizi", "Qora dengiz", "Kaspiy dengizi", "O‘rta yer dengizi"], a: 0 },
+    { q: "Dunyodagi eng uzun daryolardan biri bo‘lgan Nil qaysi qit'ada?", o: ["Afrika", "Janubiy Amerika", "Osiyo", "Yevropa"], a: 0 },
+    { q: "Yaponiyaning poytaxti qaysi shahar?", o: ["Tokio", "Kioto", "Osaka", "Sapporo"], a: 0 },
+    { q: "Eng katta materik (qit'a) qaysi?", o: ["Yevrosiyo", "Afrika", "Shimoliy Amerika", "Janubiy Amerika"], a: 0 },
+    { q: "Sahroi Kabir (Sahara) cho‘li qaysi qit'ada joylashgan?", o: ["Afrika", "Avstraliya", "Osiyo", "Janubiy Amerika"], a: 0 },
+    { q: "O‘zbekistonning eng sharqiy viloyati qaysi?", o: ["Andijon", "Navoiy", "Xorazm", "Buxoro"], a: 0 },
+    { q: "Braziliyaning rasmiy tili qaysi?", o: ["Portugal tili", "Ispan tili", "Ingliz tili", "Fransuz tili"], a: 0 },
+    { q: "Dunyodagi eng chuqur ko‘l qaysi?", o: ["Baykal ko‘li", "Issiqko‘l", "Viktoriya ko‘li", "Tanganika"], a: 0 },
+    { q: "Misr davlati qaysi qit'ada joylashgan?", o: ["Afrika (bir qismi Osiyoda)", "Yevropa", "Avstraliya", "Janubiy Amerika"], a: 0 },
+    { q: "Kanadaning poytaxti qaysi shahar?", o: ["Ottava", "Toronto", "Vankuver", "Monreal"], a: 0 },
+    { q: "O‘zbekiston nechta viloyat va respublikadan iborat?", o: ["12 viloyat, Qoraqalpog‘iston va Toshkent sh.", "10 viloyat va Toshkent", "14 viloyat", "9 viloyat va 2 respublika"], a: 0 },
+    { q: "Eng kichik materik qaysi?", o: ["Avstraliya", "Yevropa", "Antarktida", "Janubiy Amerika"], a: 0 },
+    { q: "Turkiyaning poytaxti qaysi shahar?", o: ["Anqara", "Istanbul", "Izmir", "Antaliya"], a: 0 },
+    { q: "Amazonka daryosi qaysi qit'ada oqadi?", o: ["Janubiy Amerika", "Afrika", "Osiyo", "Shimoliy Amerika"], a: 0 },
+    { q: "Farg‘ona vodiysida joylashgan viloyatlar qaysilar?", o: ["Farg‘ona, Andijon, Namangan", "Samarqand, Buxoro, Navoiy", "Qashqadaryo, Surxondaryo, Jizzax", "Xorazm, Qoraqalpog‘iston, Navoiy"], a: 0 },
+    { q: "Dunyodagi eng baland sharsharalardan biri Anxel qayerda joylashgan?", o: ["Venesuela", "Norvegiya", "Kanada", "Islandiya"], a: 0 },
+    { q: "Germaniyaning poytaxti qaysi shahar?", o: ["Berlin", "Myunxen", "Gamburg", "Frankfurt"], a: 0 },
+    { q: "Qaysi davlat «Kunchiqar mamlakat» deb ataladi?", o: ["Yaponiya", "Koreya", "Tailand", "Vyetnam"], a: 0 },
+    { q: "Ekvator chizig‘i Yerni nechta yarim sharga ajratadi?", o: ["2 ta (Shimoliy va Janubiy)", "4 ta", "3 ta", "6 ta"], a: 0 },
+    { q: "Sirdaryo qaysi daryolar qo‘shilishidan hosil bo‘ladi?", o: ["Norin va Qoradaryo", "Zarafshon va Qashqadaryo", "Surxon va Sherobod", "Chirchiq va Ohangaron"], a: 0 },
+    { q: "Avstraliyaning poytaxti qaysi shahar?", o: ["Kanberra", "Sidney", "Melburn", "Pert"], a: 0 },
+    { q: "Dunyo okeanidagi eng chuqur botiq qaysi?", o: ["Mariana botig‘i", "Puerto-Riko botig‘i", "Yava botig‘i", "Filippin botig‘i"], a: 0 }
+  ]
+};
+
+const STORAGE_KEY = "zakovat_naqshi_state_v1";
+
+let state = loadState();
+let pendingCode = null;
+let selectedCategory = CATEGORIES[0].id;
+let quizQuestions = [];
+let currentQIndex = 0;
+let roundCorrect = 0;
+let roundEarnedCoins = 0;
+let isAnsweringLocked = false;
+
+function defaultState() {
+  return {
+    verified: false,
+    phone: "",
+    name: "Bilimdon",
+    coins: 0,
+    playedRounds: 0,
+    correctAnswers: 0,
+    withdrawals: []
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+  } catch {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  refreshUI();
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+function initTelegram() {
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (!tg) return;
+  try {
+    tg.ready();
+    tg.expand();
+    const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+    if (user && user.first_name) {
+      state.name = user.first_name;
+      saveState();
+    }
+  } catch (e) {
+    console.warn("TG WebApp init:", e);
+  }
+}
+
+function switchScreen(screenName) {
+  if ((screenName === "home" || screenName === "wallet") && !state.verified) {
+    showToast("Avval telefon raqam va kod bilan kiring!");
+    screenName = "auth";
+  }
+
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  const target = document.getElementById("screen-" + screenName);
+  if (target) target.classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  const navBtn = document.getElementById("nav-" + screenName);
+  if (navBtn) navBtn.classList.add("active");
+
+  if (screenName === "wallet") renderWithdrawHistory();
+  if (screenName === "admin") renderAdminRequests();
+}
+
+function sendVerificationCode() {
+  const phone = document.getElementById("phoneInput").value.trim();
+  if (phone.replace(/\D/g, "").length < 9) {
+    showToast("To‘g‘ri telefon raqam kiriting!");
+    return;
+  }
+  pendingCode = String(Math.floor(100000 + Math.random() * 900000));
+  state.phone = phone;
+  document.getElementById("phoneStepCard").style.display = "none";
+  document.getElementById("codeStepCard").style.display = "block";
+  document.getElementById("sentInfoText").innerHTML =
+    `<b>${phone}</b> raqami uchun kod tayyorlandi. Test / Mini App rejimi kodi: <b>${pendingCode}</b>`;
+  showToast("Tasdiqlash kodi yuborildi: " + pendingCode);
+}
+
+function verifyCode() {
+  const entered = document.getElementById("codeInput").value.trim();
+  if (!pendingCode || entered !== pendingCode) {
+    showToast("Kod noto‘g‘ri! Qayta tekshiring.");
+    return;
+  }
+  state.verified = true;
+  pendingCode = null;
+  saveState();
+  showToast("Xush kelibsiz, " + state.name + "!");
+  switchScreen("home");
+}
+
+function resetAuthStep() {
+  pendingCode = null;
+  document.getElementById("codeInput").value = "";
+  document.getElementById("codeStepCard").style.display = "none";
+  document.getElementById("phoneStepCard").style.display = "block";
+}
+
+function renderCategories() {
+  const grid = document.getElementById("categoryGrid");
+  grid.innerHTML = "";
+  CATEGORIES.forEach(cat => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cat-card" + (cat.id === selectedCategory ? " selected" : "");
+    btn.innerHTML = `
+      <div class="cat-icon">${cat.icon}</div>
+      <div class="cat-name">${cat.name}</div>
+      <div class="cat-meta">${cat.desc}</div>
+    `;
+    btn.onclick = () => {
+      selectedCategory = cat.id;
+      renderCategories();
+    };
+    grid.appendChild(btn);
+  });
+}
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function startQuiz() {
+  if (!state.verified) {
+    switchScreen("auth");
+    return;
+  }
+  const pool = QUESTION_BANK[selectedCategory] || QUESTION_BANK.history;
+  quizQuestions = shuffleArray(pool).slice(0, 10).map(item => {
+    const indexedOptions = item.o.map((text, idx) => ({ text, isCorrect: idx === item.a }));
+    const shuffledOpts = shuffleArray(indexedOptions);
+    return {
+      q: item.q,
+      options: shuffledOpts.map(x => x.text),
+      correctIndex: shuffledOpts.findIndex(x => x.isCorrect)
+    };
+  });
+
+  currentQIndex = 0;
+  roundCorrect = 0;
+  roundEarnedCoins = 0;
+  isAnsweringLocked = false;
+  switchScreen("quiz");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const item = quizQuestions[currentQIndex];
+  const catObj = CATEGORIES.find(c => c.id === selectedCategory);
+  document.getElementById("qCounter").textContent = `Savol ${currentQIndex + 1} / 10`;
+  document.getElementById("qCategoryLabel").textContent = catObj ? catObj.name : "Zakovat";
+  document.getElementById("qRoundCoins").textContent = `+${roundEarnedCoins} 🪙`;
+  document.getElementById("qProgress").style.width = `${((currentQIndex + 1) / 10) * 100}%`;
+  document.getElementById("questionText").textContent = item.q;
+
+  const list = document.getElementById("optionsList");
+  list.innerHTML = "";
+
+  item.options.forEach((optText, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "option-btn";
+    btn.textContent = optText;
+    btn.onclick = () => handleAnswer(idx, btn);
+    list.appendChild(btn);
+  });
+}
+
+function handleAnswer(chosenIdx, btnEl) {
+  if (isAnsweringLocked) return;
+  isAnsweringLocked = true;
+
+  const item = quizQuestions[currentQIndex];
+  const isRight = chosenIdx === item.correctIndex;
+
+  if (isRight) {
+    btnEl.classList.add("correct");
+    roundCorrect += 1;
+    roundEarnedCoins += COIN_PER_CORRECT;
+    state.coins += COIN_PER_CORRECT;
+    state.correctAnswers += 1;
+  } else {
+    // Xato javobda to'g'ri javob ko'rsatilmaydi
+    btnEl.classList.add("wrong");
+  }
+
+  document.getElementById("qRoundCoins").textContent = `+${roundEarnedCoins} 🪙`;
+  refreshUI();
+
+  // 0.5 soniyali avtomatik o'tish
+  setTimeout(() => {
+    currentQIndex += 1;
+    isAnsweringLocked = false;
+    if (currentQIndex < quizQuestions.length) {
+      renderQuestion();
+    } else {
+      finishRound();
+    }
+  }, 500);
+}
+
+function finishRound() {
+  state.playedRounds += 1;
+  saveState();
+
+  document.getElementById("resCorrect").textContent = `${roundCorrect}/10`;
+  document.getElementById("resEarned").textContent = `+${roundEarnedCoins}`;
+  document.getElementById("resTotalSum").textContent = `${(state.coins * COIN_TO_SUM).toLocaleString("uz-UZ")} so‘m`;
+
+  const titleEl = document.getElementById("resultTitle");
+  const sumEl = document.getElementById("resultSummary");
+  if (roundCorrect >= 8) {
+    titleEl.textContent = "Haqiqiy Bilimdon!";
+  } else if (roundCorrect >= 5) {
+    titleEl.textContent = "Yaxshi Natija!";
+  } else {
+    titleEl.textContent = "Raund Yakunlandi";
+  }
+  sumEl.textContent = `Siz 10 ta savoldan ${roundCorrect} tasiga to‘g‘ri javob berdingiz va +${roundEarnedCoins} tanga (${(roundEarnedCoins * COIN_TO_SUM).toLocaleString("uz-UZ")} so‘m) ishladingiz.`;
+
+  switchScreen("result");
+}
+
+function submitWithdraw() {
+  const card = document.getElementById("cardNumberInput").value.trim();
+  const amountCoins = parseInt(document.getElementById("withdrawCoinsInput").value, 10);
+
+  if (card.replace(/\D/g, "").length < 16) {
+    showToast("16 xonali karta raqamini kiriting!");
+    return;
+  }
+  if (isNaN(amountCoins) || amountCoins < MIN_WITHDRAW_COINS) {
+    showToast(`Minimal yechish: ${MIN_WITHDRAW_COINS} tanga (${MIN_WITHDRAW_COINS * COIN_TO_SUM} so‘m)!`);
+    return;
+  }
+  if (amountCoins > state.coins) {
+    showToast("Hamyoningizda yetarli tanga mavjud emas!");
+    return;
+  }
+
+  state.coins -= amountCoins;
+  const reqObj = {
+    id: "REQ-" + Math.floor(100000 + Math.random() * 900000),
+    user: state.name,
+    phone: state.phone || "Ko‘rsatilmagan",
+    card: card,
+    coins: amountCoins,
+    sum: amountCoins * COIN_TO_SUM,
+    status: "Kutilmoqda",
+    time: new Date().toLocaleString("uz-UZ")
+  };
+
+  state.withdrawals.unshift(reqObj);
+  document.getElementById("withdrawCoinsInput").value = "";
+  saveState();
+  renderWithdrawHistory();
+  showToast("Pul yechish so‘rovi yuborildi!");
+
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (tg && tg.sendData) {
+    try {
+      tg.sendData(JSON.stringify({ type: "withdraw_request", request: reqObj }));
+    } catch (e) {
+      console.warn("tg.sendData:", e);
+    }
+  }
+}
+
+function renderWithdrawHistory() {
+  const box = document.getElementById("withdrawHistoryList");
+  if (!state.withdrawals.length) {
+    box.innerHTML = `<p class="muted">Hozircha so‘rovlar yo‘q.</p>`;
+    return;
+  }
+  box.innerHTML = state.withdrawals.map(r => `
+    <div class="req-item">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <b>${r.sum.toLocaleString("uz-UZ")} so‘m (${r.coins} 🪙)</b>
+        <span class="badge-status">${r.status}</span>
+      </div>
+      <div class="muted">Karta: ${r.card} • ${r.time}</div>
+    </div>
+  `).join("");
+}
+
+function unlockAdmin() {
+  const pin = document.getElementById("adminPinInput").value.trim();
+  if (pin !== ADMIN_PIN) {
+    showToast("PIN-kod noto‘g‘ri!");
+    return;
+  }
+  document.getElementById("adminLockCard").style.display = "none";
+  document.getElementById("adminDashboard").style.display = "block";
+  renderAdminRequests();
+}
+
+function lockAdmin() {
+  document.getElementById("adminPinInput").value = "";
+  document.getElementById("adminDashboard").style.display = "none";
+  document.getElementById("adminLockCard").style.display = "block";
+}
+
+function updateRequestStatus(id, newStatus) {
+  const req = state.withdrawals.find(x => x.id === id);
+  if (!req) return;
+  if (newStatus === "Rad etildi" && req.status === "Kutilmoqda") {
+    state.coins += req.coins;
+  }
+  req.status = newStatus;
+  saveState();
+  renderAdminRequests();
+  renderWithdrawHistory();
+  showToast(`So‘rov holati: ${newStatus}`);
+}
+
+function renderAdminRequests() {
+  const wrap = document.getElementById("adminRequestsList");
+  if (!state.withdrawals.length) {
+    wrap.innerHTML = `<p class="muted">Hozircha pul yechish so‘rovlari yo‘q.</p>`;
+    return;
+  }
+  wrap.innerHTML = state.withdrawals.map(r => `
+    <div class="req-item">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <b>${r.user} — ${r.sum.toLocaleString("uz-UZ")} so‘m</b>
+        <span class="badge-status">${r.status}</span>
+      </div>
+      <div class="muted" style="margin-bottom:8px;">
+        ID: ${r.id} • ${r.coins} tanga • Karta: <b>${r.card}</b><br>
+        Tel: ${r.phone} • ${r.time}
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-gold btn-sm" onclick="updateRequestStatus('${r.id}', 'To‘landi')">To‘landi</button>
+        <button class="btn btn-ghost btn-sm" onclick="updateRequestStatus('${r.id}', 'Rad etildi')">Rad etish</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function refreshUI() {
+  const sum = state.coins * COIN_TO_SUM;
+  document.getElementById("headerCoins").textContent = state.coins.toLocaleString("uz-UZ");
+  document.getElementById("userSubtitle").textContent = state.verified
+    ? `${state.name} • Tasdiqlangan`
+    : "Mehmon • @Zakovatnaqshi_bot";
+  document.getElementById("playerNameDisplay").textContent = state.name;
+  document.getElementById("statPlayed").textContent = state.playedRounds;
+  document.getElementById("statCorrect").textContent = state.correctAnswers;
+  document.getElementById("statSum").textContent = `${sum.toLocaleString("uz-UZ")} so‘m`;
+  document.getElementById("walletCoinsBig").textContent = `${state.coins.toLocaleString("uz-UZ")} tanga`;
+  document.getElementById("walletSumBig").textContent = `${sum.toLocaleString("uz-UZ")} so‘m`;
+}
+
+initTelegram();
+renderCategories();
+refreshUI();
+if (state.verified) {
+  switchScreen("home");
+}
+</script>
+</body>
+</html>
